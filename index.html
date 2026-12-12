@@ -20,7 +20,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%23f2efe6'/%3E%3Ctext x='32' y='46' font-size='40' font-weight='800' text-anchor='middle' font-family='Arial,sans-serif' fill='%2315141a'%3E%3F%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;700&family=Bree+Serif&family=Outfit:wght@800&family=Atkinson+Hyperlegible&family=Oswald:wght@700&family=Barlow&family=Lilita+One&family=Rubik:wght@400;500&family=Chakra+Petch:ital,wght@1,700&family=Titillium+Web:wght@400;600&family=Unbounded:wght@700&family=DM+Sans:wght@400;500&family=Anton&family=Nunito:wght@600;800&family=Titan+One&family=Baloo+2:wght@600&family=Eater&family=Spectral:wght@600;700&family=Fredoka:wght@700&family=Lexend:wght@400&family=Bungee&family=Plus+Jakarta+Sans:wght@400;500&family=Abril+Fatface&family=Libre+Franklin:wght@500;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;700&family=Bree+Serif&family=Outfit:wght@500;800&family=Pixelify+Sans:wght@700&family=Atkinson+Hyperlegible&family=Oswald:wght@700&family=Barlow&family=Lilita+One&family=Rubik:wght@400;500&family=Chakra+Petch:ital,wght@1,700&family=Titillium+Web:wght@400;600&family=Unbounded:wght@700&family=DM+Sans:wght@400;500&family=Anton&family=Nunito:wght@600;800&family=Titan+One&family=Baloo+2:wght@600&family=Eater&family=Spectral:wght@600;700&family=Fredoka:wght@700&family=Lexend:wght@400&family=Bungee&family=Plus+Jakarta+Sans:wght@400;500&family=Abril+Fatface&family=Libre+Franklin:wght@500;800&display=swap">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Obscure Trivia", "alternateName": ["Tavern Trivia", "Obscure Trivia quizzes"], "url": "https://scboom.github.io/obscure-trivia/"}</script>
 <style>
 /* Layout: a single column; brand bar, a short headline, the quiz shelf (one textured tile per quiz), and a join-by-code box. */
@@ -183,6 +183,20 @@ a { color: inherit; }
 .dbd .pill { border-radius: 999px; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(222, 36, 44, 0.6); color: #ece6dd; }
 .dbd .play { color: #ff6166; font-family: "Spectral", Georgia, serif; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
 @media (max-width: 620px) { .dbd { min-height: 330px; background-size: auto 38%, auto, auto, auto, auto; } }
+/* top 100 games tile: an arcade screen, a pixel grid, neon glows and the crowned gamepad */
+.t100 { border-radius: 12px; color: #eeecff;
+  background: url(top-100-games/icon.svg) right 20px top 16px / auto 40% no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 8px 8px, linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 8px 8px,
+    radial-gradient(circle at 86% 16%, rgba(62, 232, 255, 0.32), transparent 44%), radial-gradient(ellipse 60% 50% at 8% 108%, rgba(255, 79, 216, 0.3), transparent 70%),
+    linear-gradient(180deg, #1f1947 0%, #151132 60%, #0f0c24 100%);
+  box-shadow: 0 12px 30px rgba(4, 2, 18, 0.5), inset 0 0 0 1px rgba(62, 232, 255, 0.45); }
+.t100:hover { box-shadow: 0 16px 36px rgba(4, 2, 18, 0.6), inset 0 0 0 2px #3ee8ff; }
+.t100 h3 { font-family: "Pixelify Sans", "Courier New", monospace; font-weight: 700; font-size: clamp(1.9rem, 5vw, 2.4rem); line-height: 1.08; max-width: 8ch;
+  text-shadow: 3px 3px 0 rgba(255, 79, 216, 0.6); }
+.t100 p { color: #c9c4ee; font-family: "Outfit", system-ui, sans-serif; font-weight: 500; max-width: 30ch; }
+.t100 .pill { border-radius: 999px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(62, 232, 255, 0.55); color: #eeecff; }
+.t100 .play { color: #ffd23f; font-family: "Pixelify Sans", monospace; font-weight: 700; letter-spacing: 0.02em; }
+@media (max-width: 620px) { .t100 { min-height: 300px; background-size: auto 32%, auto, auto, auto, auto, auto; } }
 /* animals tile: jungle green, sunlight through the leaves and an orange paw print */
 .an { border-radius: 20px; color: #f4f1e6;
   background: url(animals/paw.svg) right 26px top 18px / auto 44% no-repeat,
@@ -326,6 +340,12 @@ a { color: inherit; }
         <p>Killers, Survivors, perks, powers, a little lore, realms and maps. The Entity is watching.</p>
         <div class="meta"><span class="pill">20 questions</span><span class="pill">Solo &amp; party</span><span class="play">Play →</span></div>
       </a>
+      <a class="quiz t100" href="top-100-games/">
+        
+        <h3>Top 100 Games</h3>
+        <p>Minecraft, Mario Kart, GTA and 97 more. Three best-sellers each round: which sold the most?</p>
+        <div class="meta"><span class="pill">20 questions</span><span class="pill">Solo &amp; party</span><span class="play">Play →</span></div>
+      </a>
       <a class="quiz an" href="animals/">
         
         <h3>Animals</h3>
@@ -404,7 +424,7 @@ a { color: inherit; }
   window.addEventListener("pageshow", showCoins);
   wb.addEventListener("click", e => { e.stopPropagation(); wp.hidden = !wp.hidden; wb.setAttribute("aria-expanded", String(!wp.hidden)); });
   document.addEventListener("click", e => { if (!wp.hidden && !e.target.closest("#wallet-wrap")) { wp.hidden = true; wb.setAttribute("aria-expanded", "false"); } });
-  const routes = {"W": "general-knowledge/", "H": "hearthstone/", "M": "minecraft/", "N": "fortnite/", "R": "clash-royale/", "D": "dead-by-daylight/", "A": "animals/", "F": "football/", "C": "cars/", "S": "music/", "T": "this-or-that/", "B": "this-or-that/", "X": "odd-one-out/", "Y": "timeline/", "K": "spend-coins/"};
+  const routes = {"W": "general-knowledge/", "H": "hearthstone/", "M": "minecraft/", "N": "fortnite/", "R": "clash-royale/", "D": "dead-by-daylight/", "G": "top-100-games/", "A": "animals/", "F": "football/", "C": "cars/", "S": "music/", "T": "this-or-that/", "B": "this-or-that/", "X": "odd-one-out/", "Y": "timeline/", "K": "spend-coins/"};
   const ALPH = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
   document.getElementById("join").addEventListener("submit", e => {
     e.preventDefault();
@@ -412,7 +432,7 @@ a { color: inherit; }
     const err = document.getElementById("err");
     if (c.length !== 5 || ![...c].every(ch => ALPH.includes(ch))) { err.textContent = "Codes are 5 letters or numbers, like M7QX2."; return; }
     const r = routes[c[0]];
-    if (!r) { err.textContent = "That code doesn't match a game. Codes start with W (General Knowledge), H (Hearthstone Battlegrounds), M (Minecraft), N (OG Fortnite), R (Clash Royale), D (Dead by Daylight), A (Animals), F (Football), C (Cars), S (Music), T (This or That), X (Odd One Out), Y (Timeline) or K (Crate Battles)."; return; }
+    if (!r) { err.textContent = "That code doesn't match a game. Codes start with W (General Knowledge), H (Hearthstone Battlegrounds), M (Minecraft), N (OG Fortnite), R (Clash Royale), D (Dead by Daylight), G (Top 100 Games), A (Animals), F (Football), C (Cars), S (Music), T (This or That), X (Odd One Out), Y (Timeline) or K (Crate Battles)."; return; }
     location.href = r + "?join=" + c;
   });
 })();

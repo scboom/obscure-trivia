@@ -183,6 +183,20 @@ a { color: inherit; }
 .dbd .pill { border-radius: 999px; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(222, 36, 44, 0.6); color: #ece6dd; }
 .dbd .play { color: #ff6166; font-family: "Spectral", Georgia, serif; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
 @media (max-width: 620px) { .dbd { min-height: 330px; background-size: auto 38%, auto, auto, auto, auto; } }
+/* top 100 games tile: an arcade screen, a pixel grid, neon glows and the crowned gamepad */
+.t100 { border-radius: 12px; color: #eeecff;
+  background: url(top-100-games/icon.svg) right 20px top 16px / auto 40% no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 8px 8px, linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 8px 8px,
+    radial-gradient(circle at 86% 16%, rgba(62, 232, 255, 0.32), transparent 44%), radial-gradient(ellipse 60% 50% at 8% 108%, rgba(255, 79, 216, 0.3), transparent 70%),
+    linear-gradient(180deg, #1f1947 0%, #151132 60%, #0f0c24 100%);
+  box-shadow: 0 12px 30px rgba(4, 2, 18, 0.5), inset 0 0 0 1px rgba(62, 232, 255, 0.45); }
+.t100:hover { box-shadow: 0 16px 36px rgba(4, 2, 18, 0.6), inset 0 0 0 2px #3ee8ff; }
+.t100 h3 { font-family: "Pixelify Sans", "Courier New", monospace; font-weight: 700; font-size: clamp(1.9rem, 5vw, 2.4rem); line-height: 1.08; max-width: 8ch;
+  text-shadow: 3px 3px 0 rgba(255, 79, 216, 0.6); }
+.t100 p { color: #c9c4ee; font-family: "Outfit", system-ui, sans-serif; font-weight: 500; max-width: 30ch; }
+.t100 .pill { border-radius: 999px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(62, 232, 255, 0.55); color: #eeecff; }
+.t100 .play { color: #ffd23f; font-family: "Pixelify Sans", monospace; font-weight: 700; letter-spacing: 0.02em; }
+@media (max-width: 620px) { .t100 { min-height: 300px; background-size: auto 32%, auto, auto, auto, auto, auto; } }
 /* animals tile: jungle green, sunlight through the leaves and an orange paw print */
 .an { border-radius: 20px; color: #f4f1e6;
   background: url(animals/paw.svg) right 26px top 18px / auto 44% no-repeat,
@@ -284,7 +298,7 @@ a { color: inherit; }
   <header class="top"><span class="mark" aria-hidden="true">?</span><span class="brand">Obscure Trivia</span></header>
   <section class="hero"><span class="eyebrow">Error 404</span><h2>That page doesn't exist.</h2>
     <p>The link might be mistyped or out of date. Pick a quiz instead:</p></section>
-  <ul><li><a class="btn" href="https://scboom.github.io/obscure-trivia/general-knowledge/">General Knowledge</a></li><li><a class="btn" href="https://scboom.github.io/obscure-trivia/hearthstone/">Hearthstone Battlegrounds</a></li><li><a class="btn" href="https://scboom.github.io/obscure-trivia/minecraft/">Minecraft</a></li><li><a class="btn" href="https://scboom.github.io/obscure-trivia/fortnite/">OG Fortnite</a></li><li><a class="btn" href="https://scboom.github.io/obscure-trivia/clash-royale/">Clash Royale</a></li><li><a class="btn" href="https://scboom.github.io/obscure-trivia/dead-by-daylight/">Dead by Daylight</a></li><li><a class="btn" href="https://scboom.github.io/obscure-trivia/animals/">Animals</a></li><li><a class="btn" href="https://scboom.github.io/obscure-trivia/football/">Football</a></li><li><a class="btn" href="https://scboom.github.io/obscure-trivia/cars/">Cars</a></li><li><a class="btn" href="https://scboom.github.io/obscure-trivia/music/">Music</a></li><li><a class="btn" href="https://scboom.github.io/obscure-trivia/this-or-that/">This or That</a></li><li><a class="btn" href="https://scboom.github.io/obscure-trivia/odd-one-out/">Odd One Out</a></li><li><a class="btn" href="https://scboom.github.io/obscure-trivia/timeline/">Timeline</a></li></ul>
+  <ul><li><a class="btn" href="https://scboom.github.io/obscure-trivia/general-knowledge/">General Knowledge</a></li><li><a class="btn" href="https://scboom.github.io/obscure-trivia/hearthstone/">Hearthstone Battlegrounds</a></li><li><a class="btn" href="https://scboom.github.io/obscure-trivia/minecraft/">Minecraft</a></li><li><a class="btn" href="https://scboom.github.io/obscure-trivia/fortnite/">OG Fortnite</a></li><li><a class="btn" href="https://scboom.github.io/obscure-trivia/clash-royale/">Clash Royale</a></li><li><a class="btn" href="https://scboom.github.io/obscure-trivia/dead-by-daylight/">Dead by Daylight</a></li><li><a class="btn" href="https://scboom.github.io/obscure-trivia/top-100-games/">Top 100 Games</a></li><li><a class="btn" href="https://scboom.github.io/obscure-trivia/animals/">Animals</a></li><li><a class="btn" href="https://scboom.github.io/obscure-trivia/football/">Football</a></li><li><a class="btn" href="https://scboom.github.io/obscure-trivia/cars/">Cars</a></li><li><a class="btn" href="https://scboom.github.io/obscure-trivia/music/">Music</a></li><li><a class="btn" href="https://scboom.github.io/obscure-trivia/this-or-that/">This or That</a></li><li><a class="btn" href="https://scboom.github.io/obscure-trivia/odd-one-out/">Odd One Out</a></li><li><a class="btn" href="https://scboom.github.io/obscure-trivia/timeline/">Timeline</a></li></ul>
   <p><a href="https://scboom.github.io/obscure-trivia/">Go to the home page</a></p>
 </div>
 </body>

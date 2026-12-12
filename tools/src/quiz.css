@@ -291,6 +291,19 @@ button { cursor: pointer; }
   .opts.duel .vs { margin: -14px 0; width: 42px; height: 42px; font-size: 0.95rem; }
   .opt.card { min-height: 132px; padding: 18px 44px 16px; }
 }
+/* three cards: side by side, or stacked on a phone with the name, then its details, then the value */
+.opts.duel.trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.opts.duel.trio .opt.card { min-height: 180px; }
+@media (max-width: 540px) {
+  .opts.duel.trio { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .opts.duel.trio .opt.card { min-height: 0; padding: 12px 44px 12px 52px; align-items: flex-start; text-align: left; gap: 2px; }
+  .opts.duel.trio .opt.card .key { top: 50%; transform: translateY(-50%); left: 12px; }
+  .opts.duel.trio .opt.card .lbl { padding: 0; font-size: 1.08rem; }
+  .opts.duel.trio .opt.card .val { margin-top: 3px; font-size: 1.1rem; }
+  .opts.duel.trio .opt.card .val.hide { font-size: 1.1rem; }
+  .opts.duel.trio .opt.card .win { top: 50%; transform: translateY(-50%); }
+  .opts.duel.trio .opt.card .marks { justify-content: flex-start; }
+}
 .why { margin: 0; padding: 10px 14px; border-radius: var(--r); background: var(--chip-bg); border: 1px solid var(--chip-line); font-size: 0.95rem; line-height: 1.4; }
 
 /* next game: the host picks another quiz for the party */

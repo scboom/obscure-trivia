@@ -533,6 +533,66 @@ h2, h3 { font-family: var(--f-body); font-weight: 700; letter-spacing: 0.01em; }
                   "A free Dead by Daylight quiz, 20 questions per game: every Killer and Survivor, their perks, powers and real names, a little lore, realms and maps, Chapters, add-ons, offerings and how the Trials work. Play on your own, or start a party of up to 6 players with a 5-letter code."),
     },
     {
+        "id": "top100", "dir": "top-100-games", "bank_src": "top100_questions.json", "extra": [("t100-icon.svg", "icon.svg")],
+        "title": "Top 100 Games Quiz – Which Sold the Most? – Obscure Trivia",
+        "desc": "A free video game quiz built from the 100 best-selling games of all time: three games each round, and you pick the one that sold the most copies. Every game draws on a random 40 to 60 of the 100. Play solo or in party mode with up to 6 players.",
+        "fonts": "family=Pixelify+Sans:wght@500;700&family=Outfit:wght@400;500;600;700;800",
+        "theme_color": "#120f24",
+        "favicon": "icon.svg",
+        "config": {
+            "id": "top100", "letter": "G", "short": "Top 100 Games", "icon": "", "namePh": "e.g. Sam",
+            "eyebrow": "Video game quiz", "headline": "The 100 most popular games ever. Which one sold the most?",
+            "topics": "three games a round from the 100 best-selling video games of all time, and every game draws on a random 40 to 60 of the 100",
+            "foot": "Popularity here means copies sold. The top 50 and their figures come from Wikipedia's List of best-selling video games; the next 50 from Wikipedia's best-seller lists for each console and PC, and the games' own articles, taking the highest sellers with a published total. Where a figure is old or counts only some versions, it says \"over\", and a game is only the answer when it's well clear of it. Free-to-play games like Fortnite and Roblox aren't sold, so they aren't in it. Fan-made quiz, not affiliated with any game company.",
+            "seed": "obscure-trivia-top100-v1:", "topic": "obscure-trivia/top100/v1/", "recentKey": "ot-recent-top100-v1", "sessionKey": "ot-game-top100",
+            "bank": "questions.json", "hub": "../",
+            "groups": {"close": "Close call", "mid": "Clear winner", "easy": "Landslide"},
+            "caps": {"Close call": 9, "Clear winner": 9, "Landslide": 5},
+            "pool": [40, 60],
+            "verdicts": [[19, "High score! You know your best-sellers."], [16, "Top of the leaderboard!"], [12, "Respectable score."], [8, "Insert coin to try again..."], [0, "Game over! Have another go."]],
+        },
+        "theme": """
+:root {
+  --bg: #120f24;
+  --bg-art: radial-gradient(ellipse 70% 50% at 100% 0%, rgba(62, 232, 255, 0.16), transparent 60%), radial-gradient(ellipse 70% 55% at 0% 100%, rgba(255, 79, 216, 0.14), transparent 60%),
+    linear-gradient(180deg, #19143a 0%, #120f24 60%, #0d0b1b 100%);
+  --panel: #1b1640; --panel-fill: linear-gradient(180deg, rgba(31, 25, 70, 0.95), rgba(22, 18, 50, 0.96)); --panel-2: #262058;
+  --panel-shadow: 0 14px 34px rgba(4, 2, 18, 0.55), inset 0 0 0 1px rgba(62, 232, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --line: rgba(238, 236, 255, 0.15); --line-hover: rgba(62, 232, 255, 0.85); --ink: #eeecff; --muted: #bdb8e6; --faint: #948fc2; --placeholder: #847fb3;
+  --accent: #ffd23f; --accent-ink: #2a1d00; --accent-text: #ffd23f; --accent-hover: #ffdc66; --accent-edge: #fff0b3; --accent-shadow: 0 4px 0 #a87a00;
+  --chip-bg: rgba(255, 255, 255, 0.07); --chip-line: rgba(255, 255, 255, 0.2); --chip-ink: #eeecff;
+  --pal: #3ee8ff; --pal-ink: #002a33; --pal-bg: rgba(62, 232, 255, 0.12); --pal-line: rgba(62, 232, 255, 0.5);
+  --good: #5ef08f; --good-ink: #032611; --good-bg: rgba(94, 240, 143, 0.14); --bad: #ff5f7e; --bad-ink: #33030e; --bad-bg: rgba(255, 95, 126, 0.15);
+  --inset: #0e0b20; --opt: rgba(30, 24, 68, 0.95); --tile: rgba(26, 21, 60, 0.95);
+  --card-bg: #eeecff; --card-ink: #1b1640; --card-line: #cbc6ef; --card-inner: #e1ddfb; --card-strong: #000000;
+  --f-display: "Pixelify Sans", "Courier New", monospace; --f-body: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r: 10px; --r-panel: 14px; --r-pill: 999px; --r-key: 6px;
+  color-scheme: dark;
+}
+body { background-attachment: fixed; }
+/* a faint pixel grid, like an old arcade screen */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 8px 8px, linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 8px 8px; }
+h1, h2, h3, .bigmsg, .verdict, .code-big { font-family: var(--f-display); font-weight: 700; letter-spacing: 0.01em; }
+.hero h2 { font-size: clamp(2rem, 7vw, 2.8rem); line-height: 1.08; text-shadow: 3px 3px 0 rgba(255, 79, 216, 0.55); }
+.qtext { font-family: var(--f-body); font-weight: 700; font-size: clamp(1.12rem, 4vw, 1.36rem); line-height: 1.3; }
+.btn.gold { font-family: var(--f-display); font-weight: 700; font-size: 1.15rem; letter-spacing: 0.02em; }
+/* the three games: cyan, magenta and gold, like player one, two and three */
+.opt.card .lbl { font-family: var(--f-body); font-weight: 800; }
+.opt.card .val { font-family: var(--f-display); font-weight: 700; color: var(--accent); }
+.opt.card.side-a { border-color: rgba(62, 232, 255, 0.45); } .opt.card.side-b { border-color: rgba(255, 79, 216, 0.45); } .opt.card.side-c { border-color: rgba(255, 210, 63, 0.45); }
+.opt.card.side-a .key { background: #3ee8ff; color: #002a33; } .opt.card.side-b .key { background: #ff4fd8; color: #33002a; } .opt.card.side-c .key { background: #ffd23f; color: #2a1d00; }
+.opt.card.right { border-color: var(--good); background: var(--good-bg); } .opt.card.right .val { color: var(--good); }
+.opt.card.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.opt.card.faded { opacity: 0.6; }
+.coin { width: 34px; height: 34px; flex: none; display: block; background: url("icon.svg") center / 100% 100% no-repeat; }
+""",
+        "tile": {"cls": "t100", "title": "Top 100 Games", "art": "",
+                 "blurb": "Minecraft, Mario Kart, GTA and 97 more. Three best-sellers each round: which sold the most?"},
+        "intro": ("Video game quiz", "The 100 most popular games ever. Which one sold the most?",
+                  "A free video game quiz, 20 rounds per game: three of the 100 best-selling video games of all time each round, and you pick the one that sold the most copies. Every game draws on a random 40 to 60 of the 100. Play on your own, or start a party of up to 6 players with a 5-letter code."),
+    },
+    {
         "id": "animals", "dir": "animals", "bank_src": "animals_questions.json", "extra": [("an-paw.svg", "paw.svg")],
         "title": "Animals Quiz – Obscure Trivia",
         "desc": "A free animals quiz: 20 random questions per game on baby animal names, what groups of animals are called, records, amazing bodies and behaviour, habitats, diets, classification, dog and cat breeds, endangered species and national animals. Play solo or in party mode with up to 6 players.",
@@ -781,7 +841,7 @@ for _q in QUIZZES:
         _groups = json.load(open(_gf))
         _q["config"]["groups"] = _groups
         _q["config"]["caps"] = {g: 3 for g in sorted(set(_groups.values()))}
-HUB_ORDER = ["world", "hearthstone", "minecraft", "fortnite", "royale", "dbd", "animals", "football", "cars", "music", "bigger", "odd", "timeline"]
+HUB_ORDER = ["world", "hearthstone", "minecraft", "fortnite", "royale", "dbd", "top100", "animals", "football", "cars", "music", "bigger", "odd", "timeline"]
 QUIZZES.sort(key=lambda q: HUB_ORDER.index(q["id"]) if q["id"] in HUB_ORDER else len(HUB_ORDER))
 
 BASE_CSS = """:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
@@ -1075,6 +1135,20 @@ a { color: inherit; }
 .dbd .pill { border-radius: 999px; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(222, 36, 44, 0.6); color: #ece6dd; }
 .dbd .play { color: #ff6166; font-family: "Spectral", Georgia, serif; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
 @media (max-width: 620px) { .dbd { min-height: 330px; background-size: auto 38%, auto, auto, auto, auto; } }
+/* top 100 games tile: an arcade screen, a pixel grid, neon glows and the crowned gamepad */
+.t100 { border-radius: 12px; color: #eeecff;
+  background: url(top-100-games/icon.svg) right 20px top 16px / auto 40% no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 8px 8px, linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 8px 8px,
+    radial-gradient(circle at 86% 16%, rgba(62, 232, 255, 0.32), transparent 44%), radial-gradient(ellipse 60% 50% at 8% 108%, rgba(255, 79, 216, 0.3), transparent 70%),
+    linear-gradient(180deg, #1f1947 0%, #151132 60%, #0f0c24 100%);
+  box-shadow: 0 12px 30px rgba(4, 2, 18, 0.5), inset 0 0 0 1px rgba(62, 232, 255, 0.45); }
+.t100:hover { box-shadow: 0 16px 36px rgba(4, 2, 18, 0.6), inset 0 0 0 2px #3ee8ff; }
+.t100 h3 { font-family: "Pixelify Sans", "Courier New", monospace; font-weight: 700; font-size: clamp(1.9rem, 5vw, 2.4rem); line-height: 1.08; max-width: 8ch;
+  text-shadow: 3px 3px 0 rgba(255, 79, 216, 0.6); }
+.t100 p { color: #c9c4ee; font-family: "Outfit", system-ui, sans-serif; font-weight: 500; max-width: 30ch; }
+.t100 .pill { border-radius: 999px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(62, 232, 255, 0.55); color: #eeecff; }
+.t100 .play { color: #ffd23f; font-family: "Pixelify Sans", monospace; font-weight: 700; letter-spacing: 0.02em; }
+@media (max-width: 620px) { .t100 { min-height: 300px; background-size: auto 32%, auto, auto, auto, auto, auto; } }
 /* animals tile: jungle green, sunlight through the leaves and an orange paw print */
 .an { border-radius: 20px; color: #f4f1e6;
   background: url(animals/paw.svg) right 26px top 18px / auto 44% no-repeat,
@@ -1168,7 +1242,7 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 """.replace("__WOOD__", TEX["wood"]).replace("__GRASS__", TEX["grass_side"])
 hub = head("Obscure Trivia – General Knowledge, Hearthstone, Minecraft, Fortnite, Clash Royale, Dead by Daylight, Animals, Football, Car & Music Quizzes", hub_desc, SITE,
-           "family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;700&family=Bree+Serif&family=Outfit:wght@800&family=Atkinson+Hyperlegible&family=Oswald:wght@700&family=Barlow&family=Lilita+One&family=Rubik:wght@400;500&family=Chakra+Petch:ital,wght@1,700&family=Titillium+Web:wght@400;600&family=Unbounded:wght@700&family=DM+Sans:wght@400;500&family=Anton&family=Nunito:wght@600;800&family=Titan+One&family=Baloo+2:wght@600&family=Eater&family=Spectral:wght@600;700&family=Fredoka:wght@700&family=Lexend:wght@400&family=Bungee&family=Plus+Jakarta+Sans:wght@400;500&family=Abril+Fatface&family=Libre+Franklin:wght@500;800",
+           "family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;700&family=Bree+Serif&family=Outfit:wght@500;800&family=Pixelify+Sans:wght@700&family=Atkinson+Hyperlegible&family=Oswald:wght@700&family=Barlow&family=Lilita+One&family=Rubik:wght@400;500&family=Chakra+Petch:ital,wght@1,700&family=Titillium+Web:wght@400;600&family=Unbounded:wght@700&family=DM+Sans:wght@400;500&family=Anton&family=Nunito:wght@600;800&family=Titan+One&family=Baloo+2:wght@600&family=Eater&family=Spectral:wght@600;700&family=Fredoka:wght@700&family=Lexend:wght@400&family=Bungee&family=Plus+Jakarta+Sans:wght@400;500&family=Abril+Fatface&family=Libre+Franklin:wght@500;800",
            "#121117", hub_fav, extra_head=f"<style>{hub_css}</style>", ld=hub_ld)
 hub += """<div class="wrap">
   <header class="top"><span class="mark" aria-hidden="true">?</span><h1 class="brand">Obscure Trivia</h1>

@@ -42,8 +42,8 @@ function validCode(c) { return c.length === 5 && [...c].every(ch => ALPH.include
 function buildQuiz(code) {
   const rand = mulberry32(xmur3(QUIZ.seed + code)());
   const order = shuffle([...BANK.keys()], rand);
-  const picked = [], keys = new Set(), groups = {};
-  for (const i of order) {
+  const picked = QUIZ.pool ? pickFromPool(order, rand) : [], keys = new Set(), groups = {};
+  if (!QUIZ.pool) for (const i of order) {
     const q = BANK[i], g = GROUP[q.c] || "Minion", ks = q.ks || [q.k];
     if (ks.some(k => keys.has(k)) || (groups[g] || 0) >= CAP[g]) continue;
     ks.forEach(k => keys.add(k)); groups[g] = (groups[g] || 0) + 1; picked.push(i);
@@ -54,6 +54,25 @@ function buildQuiz(code) {
     const opts = q.c === "trinketkind" ? ["Lesser Trinket", "Greater Trinket"] : shuffle([q.a, ...q.o], rand);
     return { i, opts, correct: opts.indexOf(q.a) };
   });
+}
+// a quiz drawn from a random handful of things (QUIZ.pool = [fewest, most]): each game picks that many of them, then fills its
+// questions from those, bringing in as many of them as it can and using none more than twice
+function pickFromPool(order, rand) {
+  const [lo, hi] = QUIZ.pool, all = [...new Set(BANK.flatMap(q => q.ks || [q.k]))].sort();
+  const pool = new Set(shuffle(all, rand).slice(0, lo + Math.floor(rand() * (hi - lo + 1))));
+  const picked = [], uses = {}, groups = {};
+  const take = (inPool, fresh) => {
+    for (const i of order) {
+      if (picked.length === LEN) return;
+      const q = BANK[i], ks = q.ks || [q.k], g = GROUP[q.c] || "Minion";
+      if (picked.includes(i) || (inPool && ks.some(k => !pool.has(k))) || ks.some(k => (uses[k] || 0) >= 2)) continue;
+      if (ks.filter(k => !uses[k]).length < Math.min(fresh, ks.length) || (groups[g] || 0) >= CAP[g]) continue;
+      picked.push(i); groups[g] = (groups[g] || 0) + 1; ks.forEach(k => { uses[k] = (uses[k] || 0) + 1; });
+    }
+  };
+  [3, 2, 1, 0].forEach(fresh => take(true, fresh));
+  take(false, 0);                                   // very rarely the handful can't fill a game: borrow from the rest
+  return shuffle(picked, rand);
 }
 const qOf = item => BANK[item.i];
 const myScore = () => S.answers.reduce((n, a, k) => n + (a === S.qs[k].correct ? 1 : 0), 0);
@@ -922,14 +941,14 @@ function fullView() {
 }
 // head-to-head questions: two cards, each with a hidden value that shows once answered
 const isDuel = item => !!qOf(item).v;
-const optsClass = item => "opts" + (isDuel(item) ? " duel" : "");
+const optsClass = item => "opts" + (isDuel(item) ? " duel" + (item.opts.length > 2 ? " trio" : "") : "");
 const valOf = (item, k) => { const q = qOf(item); return q.v ? q.v[item.opts[k]] || "" : ""; };
 const whyHtml = item => qOf(item).x ? `<p class="why">${rich(qOf(item).x)}</p>` : "";
 function duelHtml(item, picks, reveal) {
   const q = qOf(item);
   const cards = item.opts.map((o, k) => {
     const chosen = picks.filter(p => p.a === k);
-    let cls = k ? "side-b" : "side-a";
+    let cls = "side-" + "abcd"[k];
     if (reveal) cls += k === item.correct ? " right" : chosen.length ? " wrong" : " faded";
     const marks = chosen.map(p => `<span class="tag ${p.cls}">${esc(p.label)}</span>`).join("");
     const sub = q.d && q.d[o] ? `<span class="sub">${esc(q.d[o])}</span>` : "";
@@ -939,7 +958,7 @@ function duelHtml(item, picks, reveal) {
       <span class="lbl">${rich(o)}</span>${sub}${val}
       ${marks ? `<span class="marks">${marks}</span>` : ""}</button>`;
   });
-  return cards[0] + `<span class="vs" aria-hidden="true">VS</span>` + cards[1];
+  return cards.length === 2 ? cards[0] + `<span class="vs" aria-hidden="true">VS</span>` + cards[1] : cards.join("");
 }
 function optionsHtml(item, picks, reveal) {
   // picks: [{label, cls, a}] for each player; reveal: show correct answer
